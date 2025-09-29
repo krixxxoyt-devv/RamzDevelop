@@ -1,4 +1,4 @@
-// TW: This addon very heavily links against TurboWarp/scratch-gui internals and other changes
+// TW: This addon very heavily links against RamzDevelop/scratch-gui internals and other changes
 // There is absolutely no hope that this will run on a scratch.mit.edu environment
 
 import { removeAlpha, multiply, brighten, alphaBlend, textColor } from "../../libraries/common/cs/text-color.esm.js";

@@ -25,7 +25,7 @@ const manuallyTrustExtension = url => {
  */
 const isTrustedExtension = url => (
     // Always trust our official extension repostiory.
-    url.startsWith('https://extensions.turbowarp.org/') ||
+    url.startsWith('https://extensions.ramzdevelop.org/') ||
 
     // For development.
     url.startsWith('http://localhost:8000/') ||
@@ -53,10 +53,10 @@ const isAlwaysTrustedForFetching = parsed => (
     // If we would trust loading an extension from here, we can trust loading resources too.
     isTrustedExtension(parsed.href) ||
 
-    // Any TurboWarp service such as trampoline
-    parsed.origin === 'https://turbowarp.org' ||
-    parsed.origin.endsWith('.turbowarp.org') ||
-    parsed.origin.endsWith('.turbowarp.xyz') ||
+    // Any RamzDevelop service such as trampoline
+    parsed.origin === 'https://ramzdevelop.org' ||
+    parsed.origin.endsWith('.ramzdevelop.org') ||
+    parsed.origin.endsWith('.ramzdevelop.xyz') ||
 
     // GitHub API
     // GitHub Pages allows redirects, so not included here.

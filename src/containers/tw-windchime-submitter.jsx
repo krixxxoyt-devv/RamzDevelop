@@ -3,7 +3,7 @@ import {connect} from 'react-redux';
 import PropTypes from 'prop-types';
 import log from '../lib/log';
 
-const ENDPOINT = 'https://windchimes.turbowarp.org/api/chime';
+const ENDPOINT = 'https://windchimes.ramzdevelop.org/api/chime';
 const OPT_OUT_KEY = 'tw:windchime_opt_out';
 const submittedThisSession = new Set();
 

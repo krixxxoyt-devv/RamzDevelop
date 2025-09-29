@@ -1,4 +1,4 @@
-import JSZip from '@turbowarp/jszip';
+import JSZip from '@ramzdevelop/jszip';
 import {base64ToArrayBuffer} from './tw-base64-utils';
 
 const TYPE_AUTOMATIC = 0;

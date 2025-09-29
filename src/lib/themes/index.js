@@ -7,10 +7,12 @@ import * as accentRainbow from './accent/rainbow';
 
 import * as guiLight from './gui/light';
 import * as guiDark from './gui/dark';
+import * as guiRamzDarkBlue from './gui/ramz-dark-blue';
 
 import * as blocksThree from './blocks/three';
 import * as blocksHighContrast from './blocks/high-contrast';
 import * as blocksDark from './blocks/dark';
+import * as blocksRamzDarkBlue from './blocks/ramz-dark-blue';
 
 const ACCENT_PURPLE = 'purple';
 const ACCENT_BLUE = 'blue';
@@ -26,17 +28,20 @@ const ACCENT_DEFAULT = ACCENT_RED;
 
 const GUI_LIGHT = 'light';
 const GUI_DARK = 'dark';
+const GUI_RAMZ_DARK_BLUE = 'ramz-dark-blue';
 const GUI_MAP = {
     [GUI_LIGHT]: guiLight,
-    [GUI_DARK]: guiDark
+    [GUI_DARK]: guiDark,
+    [GUI_RAMZ_DARK_BLUE]: guiRamzDarkBlue
 };
-const GUI_DEFAULT = GUI_LIGHT;
+const GUI_DEFAULT = GUI_RAMZ_DARK_BLUE;
 
 const BLOCKS_THREE = 'three';
 const BLOCKS_DARK = 'dark';
+const BLOCKS_RAMZ_DARK_BLUE = 'ramz-dark-blue';
 const BLOCKS_HIGH_CONTRAST = 'high-contrast';
 const BLOCKS_CUSTOM = 'custom';
-const BLOCKS_DEFAULT = BLOCKS_THREE;
+const BLOCKS_DEFAULT = BLOCKS_RAMZ_DARK_BLUE;
 const defaultBlockColors = blocksThree.blockColors;
 const BLOCKS_MAP = {
     [BLOCKS_THREE]: {
@@ -58,6 +63,13 @@ const BLOCKS_MAP = {
         colors: defaultsDeep({}, blocksDark.blockColors, defaultBlockColors),
         extensions: blocksDark.extensions,
         customExtensionColors: blocksDark.customExtensionColors,
+        useForStage: false
+    },
+    [BLOCKS_RAMZ_DARK_BLUE]: {
+        blocksMediaFolder: 'blocks-media/default',
+        colors: defaultsDeep({}, blocksRamzDarkBlue.blockColors, defaultBlockColors),
+        extensions: blocksRamzDarkBlue.extensions,
+        customExtensionColors: blocksRamzDarkBlue.customExtensionColors,
         useForStage: false
     },
     [BLOCKS_CUSTOM]: {
@@ -85,9 +97,10 @@ class Theme {
         this.blocks = Object.prototype.hasOwnProperty.call(BLOCKS_MAP, blocks) ? blocks : BLOCKS_DEFAULT;
     }
 
-    static light = new Theme(ACCENT_DEFAULT, GUI_LIGHT, BLOCKS_DEFAULT);
-    static dark = new Theme(ACCENT_DEFAULT, GUI_DARK, BLOCKS_DEFAULT);
-    static highContrast = new Theme(ACCENT_DEFAULT, GUI_DEFAULT, BLOCKS_HIGH_CONTRAST);
+    static light = new Theme(ACCENT_DEFAULT, GUI_LIGHT, BLOCKS_THREE);
+    static dark = new Theme(ACCENT_DEFAULT, GUI_DARK, BLOCKS_DARK);
+    static ramzDarkBlue = new Theme(ACCENT_DEFAULT, GUI_RAMZ_DARK_BLUE, BLOCKS_RAMZ_DARK_BLUE);
+    static highContrast = new Theme(ACCENT_DEFAULT, GUI_LIGHT, BLOCKS_HIGH_CONTRAST);
 
     set (what, to) {
         if (what === 'accent') {
@@ -154,10 +167,12 @@ export {
 
     GUI_LIGHT,
     GUI_DARK,
+    GUI_RAMZ_DARK_BLUE,
     GUI_MAP,
 
     BLOCKS_THREE,
     BLOCKS_DARK,
+    BLOCKS_RAMZ_DARK_BLUE,
     BLOCKS_HIGH_CONTRAST,
     BLOCKS_CUSTOM,
     BLOCKS_MAP
