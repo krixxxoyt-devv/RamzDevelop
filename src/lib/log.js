@@ -1,4 +1,4 @@
-import nanolog from '@ramzdevelop/nanolog';
+import nanolog from '@turbowarp/nanolog';
 nanolog.enable();
 
 export default nanolog('gui');
